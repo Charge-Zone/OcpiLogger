@@ -1,0 +1,1 @@
+const rateLimit=require("express-rate-limit");const env=require("../config/env");module.exports=rateLimit({windowMs:env.rateLimitWindowMs,limit:env.rateLimitMaxRequests,standardHeaders:"draft-7",legacyHeaders:false,message:{success:false,error:{code:"RATE_LIMITED",message:"Too many requests"}}});

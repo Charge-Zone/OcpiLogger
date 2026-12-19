@@ -1,0 +1,1 @@
+const env=require("../config/env");module.exports={list:env.cacheListTtl,detail:env.cacheDetailTtl};

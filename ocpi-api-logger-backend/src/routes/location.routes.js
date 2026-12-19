@@ -1,0 +1,1 @@
+const express=require("express");const {validateQuery}=require("../middleware/validation.middleware");const {locationQuerySchema}=require("../validators/location.validator");module.exports=c=>{const r=express.Router();r.get("/",validateQuery(locationQuerySchema),c.search);return r;};

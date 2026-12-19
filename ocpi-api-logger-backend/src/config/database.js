@@ -1,0 +1,28 @@
+const mongoose = require("mongoose");
+
+const connectDatabase = async () => {
+  try {
+    await mongoose.connect(process.env.MONGO_URI);
+
+    console.log("MongoDB connected successfully");
+  } catch (error) {
+    console.error("MongoDB connection failed:");
+    console.error(error.message);
+
+    process.exit(1);
+  }
+};
+
+const pingDatabase = async () => {
+  try {
+    await mongoose.connection.db.admin().ping();
+    return true;
+  } catch (error) {
+    return false;
+  }
+};
+
+module.exports = {
+  connectDatabase,
+  pingDatabase,
+};

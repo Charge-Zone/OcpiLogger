@@ -1,0 +1,1 @@
+process.env.MONGO_URI=process.env.MONGO_URI||"mongodb://localhost:27017/test";process.env.REDIS_ENABLED="false";const request=require("supertest"),app=require("../../src/app");test("health",async()=>{const r=await request(app).get("/health");expect(r.statusCode).toBe(200);expect(r.body.status).toBe("ok");});

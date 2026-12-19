@@ -1,0 +1,4 @@
+const AppError=require("../common/errors/AppError");const logger=require("../config/logger");
+function errorMiddleware(err,req,res,next){const status=err instanceof AppError?err.statusCode:500;const code=err instanceof AppError?err.code:"INTERNAL_ERROR";logger.error({err:err.message,requestId:req.id},"Request failed");res.status(status).json({success:false,error:{code,message:status===500&&process.env.NODE_ENV==="production"?"Internal server error":err.message,...(err.details?{details:err.details}:{})}});}
+function notFoundHandler(req,res){res.status(404).json({success:false,error:{code:"NOT_FOUND",message:"Route not found"}});}
+module.exports={errorMiddleware,notFoundHandler};

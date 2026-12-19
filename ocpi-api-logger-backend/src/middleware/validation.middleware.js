@@ -1,0 +1,1 @@
+module.exports.validateQuery=schema=>(req,res,next)=>{const r=schema.safeParse(req.query);if(!r.success)return res.status(400).json({success:false,error:{code:"VALIDATION_ERROR",message:"Invalid query parameters",details:r.error.flatten()}});req.validatedQuery=r.data;next();};

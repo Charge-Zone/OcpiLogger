@@ -1,0 +1,1 @@
+const CacheService=require("./cache.service");module.exports={locationList:f=>`locations:${CacheService.stableHash(f)}`,logDetail:id=>`log:${id}`};
